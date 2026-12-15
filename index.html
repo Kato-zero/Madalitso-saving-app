@@ -4,138 +4,135 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>SaveFlow | Your Savings</title>
-<meta name="theme-color" content="#6d28d9">
+<meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   [hidden]{display:none!important}
   :root{
-    --bg:#f0eeff;--surface:#fff;--surface2:#f7f5ff;--surface3:#edeafc;
-    --text:#1a1333;--text2:#5c5478;--text3:#7d75a0;
-    --border:rgba(109,40,217,.12);--border2:rgba(109,40,217,.22);
-    --accent:#6d28d9;--accent2:#8b5cf6;--accent-bg:#ede9fe;
-    --ok:#15803d;--ok-bg:#dcfce7;--warn:#854d0e;--warn-bg:#fef9c3;--bad:#b91c1c;--bad-bg:#fee2e2;
-    --shadow:0 4px 14px rgba(109,40,217,.1),0 2px 6px rgba(109,40,217,.06);
-    --shadow-btn:0 2px 8px rgba(109,40,217,.22);
-    --r:16px;--r-sm:10px;--pill:999px;
+    --bg:#f2f2f7;--surface:#ffffff;--surface2:#f2f2f7;--surface3:#e5e5ea;
+    --text:#000000;--text2:#3c3c43;--text3:#8e8e93;
+    --separator:rgba(60,60,67,.18);
+    --accent:#000000;--accent-fg:#ffffff;
+    --ok:#34c759;--ok-bg:#e8f8ee;--warn:#c93400;--warn-bg:#fff1e6;--bad:#ff3b30;--bad-bg:#ffeceb;
+    --shadow:0 1px 2px rgba(0,0,0,.04);
+    --r:20px;--r-sm:12px;--pill:999px;
   }
   @media (prefers-color-scheme:dark){
     :root{
-      --bg:#0f0c1a;--surface:#1c1729;--surface2:#241e35;--surface3:#2d2645;
-      --text:#f0ecff;--text2:#a899cc;--text3:#8a80ad;
-      --border:rgba(139,92,246,.15);--border2:rgba(139,92,246,.28);
-      --accent:#a78bfa;--accent2:#c4b5fd;--accent-bg:#2d1f5e;
-      --ok:#86efac;--ok-bg:#14532d;--warn:#fde68a;--warn-bg:#451a03;--bad:#fca5a5;--bad-bg:#450a0a;
-      --shadow:0 4px 14px rgba(0,0,0,.4);--shadow-btn:0 2px 8px rgba(0,0,0,.5);
+      --bg:#000000;--surface:#1c1c1e;--surface2:#2c2c2e;--surface3:#3a3a3c;
+      --text:#ffffff;--text2:#ebebf5;--text3:#8e8e93;
+      --separator:rgba(84,84,88,.65);
+      --accent:#ffffff;--accent-fg:#000000;
+      --ok:#30d158;--ok-bg:#12321d;--warn:#ff9f0a;--warn-bg:#3a2a10;--bad:#ff453a;--bad-bg:#3a1714;
+      --shadow:none;
     }
   }
-  body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);
-    min-height:100vh;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0)}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);color:var(--text);min-height:100vh;line-height:1.4;
+    -webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0)}
   button,input,select,textarea{font:inherit;color:inherit}
-  button{cursor:pointer}
-  :focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
-  .wrap{max-width:760px;margin:0 auto;padding:16px}
-  .muted{color:var(--text3);font-size:.9rem}
+  button{cursor:pointer;border:0;background:none}
+  :focus-visible{outline:2px solid var(--text3);outline-offset:2px}
+  .wrap{max-width:720px;margin:0 auto;padding:12px 16px 32px}
+  .muted{color:var(--text3);font-size:.85rem}
   .center{text-align:center}
 
   /* Top bar */
-  .top{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:1px solid var(--border);
-    padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px}
-  .top-inner{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  .brand{display:flex;align-items:center;gap:8px;font-weight:700}
-  .brand i{color:var(--accent);font-size:22px}
+  .top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 85%,transparent);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+    border-bottom:.5px solid var(--separator);padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px}
+  .top-inner{max-width:720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1.05rem;letter-spacing:-.01em}
+  .brand i{font-size:20px}
 
-  /* Cards */
-  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);
-    padding:clamp(18px,4vw,28px);margin-top:16px}
-  .card h1{font-size:clamp(1.35rem,4vw,1.7rem);margin-bottom:4px}
-  .card h2{font-size:1rem;margin-bottom:12px}
-  .hero{text-align:center}
-  .big{font-size:clamp(2rem,8vw,2.8rem);font-weight:800;color:var(--accent);margin:4px 0 14px;letter-spacing:-.01em}
+  /* Cards: iOS grouped-table style */
+  .card{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);
+    padding:18px;margin-top:20px}
+  .card h1{font-size:1.6rem;font-weight:700;letter-spacing:-.02em;margin-bottom:4px}
+  .card h2{font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--text3);margin-bottom:12px}
+  .hero{text-align:center;padding:24px 18px}
+  .big{font-size:clamp(2.2rem,9vw,3rem);font-weight:700;letter-spacing:-.03em;margin:4px 0 16px;font-variant-numeric:tabular-nums}
 
-  /* Segmented control */
-  .seg{display:inline-flex;gap:4px;background:var(--surface);border:1px solid var(--border);border-radius:var(--pill);
-    padding:4px;max-width:100%;overflow-x:auto}
-  .seg button{background:none;border:0;padding:7px 14px;border-radius:var(--pill);font-weight:600;font-size:.85rem;
-    color:var(--text2);white-space:nowrap}
-  .seg button.on{background:var(--accent);color:#fff}
-  .seg.full{display:flex;width:100%;margin-bottom:14px}
-  .seg.full button{flex:1}
+  /* Segmented control (iOS style) */
+  .seg{display:inline-flex;gap:2px;background:var(--surface3);border-radius:9px;padding:2px;max-width:100%;overflow-x:auto}
+  .seg button{background:none;padding:6px 14px;border-radius:7px;font-weight:600;font-size:.85rem;
+    color:var(--text);white-space:nowrap;transition:background .2s}
+  .seg button.on{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12),0 1px 1px rgba(0,0,0,.06)}
+  .top .seg{background:var(--surface3)}
 
   /* Stats */
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
-  .stat{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-sm);padding:12px}
-  .stat .v{font-size:1.1rem;font-weight:700}
-  .stat .l{font-size:.68rem;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+  .stat{background:var(--surface2);border-radius:var(--r-sm);padding:12px}
+  .stat .v{font-size:1.05rem;font-weight:600;font-variant-numeric:tabular-nums}
+  .stat .l{font-size:.7rem;color:var(--text3);font-weight:500;margin-top:2px}
   .stat.fee .v{color:var(--warn)}
   .stat.net .v{color:var(--ok)}
   @media(max-width:480px){.stats{grid-template-columns:1fr}}
 
-  /* Fee breakdown */
-  .fee-box{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
-  .fee-box .stat{text-align:left}
-  .fee-note{font-size:.76rem;color:var(--text3);margin-top:8px}
+  .fee-box{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}
 
-  /* Fields */
+  /* Fields (iOS input style) */
   .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
-  .field label{font-size:.8rem;font-weight:600;color:var(--text2)}
+  .field label{font-size:.8rem;font-weight:500;color:var(--text3)}
   .field input,.field select,.toolbar select{width:100%;padding:12px 14px;border-radius:var(--r-sm);
-    border:1px solid var(--border2);background:var(--surface2);outline:none;transition:border-color .2s,box-shadow .2s}
-  .field input:disabled,.field select:disabled{opacity:.5}
-  .field input:focus,.field select:focus,.toolbar select:focus{
-    border-color:var(--accent2);background:var(--surface);box-shadow:0 0 0 3px rgba(139,92,246,.18)}
-  .row2{display:grid;grid-template-columns:1fr;gap:0 14px}
+    border:0;background:var(--surface2);outline:none;font-size:1rem;transition:box-shadow .2s;-webkit-appearance:none;appearance:none}
+  .field select{background-image:linear-gradient(45deg,transparent 50%,var(--text3) 50%),linear-gradient(135deg,var(--text3) 50%,transparent 50%);
+    background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+  .field input:disabled,.field select:disabled{opacity:.4}
+  .field input:focus,.field select:focus,.toolbar select:focus{box-shadow:0 0 0 2px var(--text)}
+  .row2{display:grid;grid-template-columns:1fr;gap:0 12px}
   @media(min-width:540px){.row2{grid-template-columns:1fr 1fr}}
   .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
   .toolbar select{flex:1;min-width:140px;width:auto}
   .pay-only[hidden]{display:none!important}
-  .pay-status{font-size:.88rem;color:var(--accent);background:var(--accent-bg);border-radius:var(--r-sm);
-    padding:10px 14px;margin-bottom:14px;font-weight:600}
+  .pay-status{font-size:.9rem;color:var(--text);background:var(--surface2);border-radius:var(--r-sm);
+    padding:12px 14px;margin-bottom:14px;font-weight:500}
 
-  /* Buttons */
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:var(--pill);
-    border:1px solid var(--border2);background:var(--surface2);font-weight:600;font-size:.9rem;transition:all .2s;text-decoration:none}
-  .btn:hover{background:var(--surface3)}
-  .btn:active{transform:scale(.98)}
-  .btn:disabled{opacity:.5;cursor:not-allowed}
-  .btn.primary{background:var(--accent);color:#fff;border-color:transparent;box-shadow:var(--shadow-btn)}
-  .btn.primary:hover{filter:brightness(1.08)}
-  .btn.full{width:100%;padding:14px;font-size:1rem}
-  .btn.sm{padding:6px 12px;font-size:.8rem}
-  .btn.danger{color:var(--bad);background:var(--bad-bg);border-color:transparent}
-  .btn.ok{color:var(--ok);background:var(--ok-bg);border-color:transparent}
+  /* Buttons (iOS pill style) */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 18px;border-radius:var(--pill);
+    background:var(--surface2);font-weight:600;font-size:.9rem;transition:opacity .2s,transform .1s;text-decoration:none}
+  .btn:active{transform:scale(.97);opacity:.8}
+  .btn:disabled{opacity:.35;cursor:not-allowed}
+  .btn.primary{background:var(--accent);color:var(--accent-fg)}
+  .btn.full{width:100%;padding:15px;font-size:1rem;border-radius:14px}
+  .btn.sm{padding:7px 14px;font-size:.82rem}
+  .btn.danger{color:var(--bad);background:var(--bad-bg)}
+  .btn.ok{color:var(--ok);background:var(--ok-bg)}
+  .btn.warn{color:var(--warn);background:var(--warn-bg)}
 
-  /* Activity rows */
-  .row-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;
-    background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-sm);margin-bottom:8px}
-  .row-item .muted{font-size:.8rem}
-  .amt{font-weight:700;white-space:nowrap;color:var(--ok)}
+  /* List rows (iOS table cells) */
+  .row-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;
+    border-bottom:.5px solid var(--separator)}
+  .row-item:last-child{border-bottom:0}
+  .row-item .muted{font-size:.8rem;margin-top:2px}
+  .amt{font-weight:600;white-space:nowrap;color:var(--ok);font-variant-numeric:tabular-nums}
   .row-actions{display:flex;align-items:center;gap:8px}
 
   /* Goal cards */
-  .bk{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);padding:14px;margin-bottom:10px;box-shadow:var(--shadow)}
+  .bk{background:var(--surface);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
   .bk-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-  .bk-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:.86rem;color:var(--text2)}
+  .bk-top strong{font-size:1rem;font-weight:600}
+  .bk-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:.84rem;color:var(--text2)}
   .bk-meta span{display:inline-flex;align-items:center;gap:5px}
-  .bk-meta i{color:var(--accent)}
-  .bar{height:10px;border-radius:var(--pill);background:var(--surface3);overflow:hidden;margin-top:12px}
-  .bar span{display:block;height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:var(--pill);transition:width .4s}
-  .goal-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;align-items:center}
-  .goal-actions input{flex:1;min-width:110px;padding:8px 12px;border-radius:var(--pill);border:1px solid var(--border2);
-    background:var(--surface2);outline:none}
-  .goal-actions input:focus{border-color:var(--accent2)}
-  .pill{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:4px 10px;border-radius:var(--pill)}
-  .pill.confirmed{background:var(--accent-bg);color:var(--accent)}
+  .bk-meta i{color:var(--text3)}
+  .bar{height:6px;border-radius:var(--pill);background:var(--surface3);overflow:hidden;margin-top:14px}
+  .bar span{display:block;height:100%;background:var(--text);border-radius:var(--pill);transition:width .4s}
+  .goal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+  .goal-actions input{flex:1;min-width:110px;padding:9px 14px;border-radius:var(--pill);border:0;
+    background:var(--surface2);outline:none;font-size:.95rem}
+  .goal-actions input:focus{box-shadow:0 0 0 2px var(--text)}
+  .pill{font-size:.7rem;font-weight:600;padding:4px 10px;border-radius:var(--pill)}
+  .pill.confirmed{background:var(--surface3);color:var(--text2)}
   .pill.completed{background:var(--ok-bg);color:var(--ok)}
 
-  .empty{text-align:center;color:var(--text3);padding:30px 10px}
+  .empty{text-align:center;color:var(--text3);padding:28px 10px;font-size:.92rem}
   .toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%) translateY(12px);
-    opacity:0;pointer-events:none;background:var(--surface);color:var(--text);border:1px solid var(--border2);
-    padding:12px 20px;border-radius:var(--pill);font-weight:600;font-size:.88rem;box-shadow:var(--shadow);
+    opacity:0;pointer-events:none;background:var(--text);color:var(--surface);
+    padding:11px 20px;border-radius:var(--pill);font-weight:600;font-size:.88rem;
     transition:all .25s;max-width:90%;text-align:center;z-index:1000}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-  .toast.ok{color:var(--ok)}
-  .toast.error{color:var(--bad)}
+  .toast.error{background:var(--bad);color:#fff}
   @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -172,10 +169,6 @@
 
     <div class="card">
       <h2>Add savings</h2>
-      <div class="seg full" id="payMode" role="tablist">
-        <button type="button" data-mode="momo" class="on">Mobile money</button>
-        <button type="button" data-mode="manual">Record manually</button>
-      </div>
       <p class="muted" id="noGoalsMsg" hidden style="margin-bottom:12px">Create a goal first in the Goals tab.</p>
       <div class="pay-status" id="payStatus" hidden></div>
       <form id="addForm" novalidate>
@@ -193,7 +186,7 @@
             <input id="noteInput" maxlength="80" placeholder="e.g. Salary, side job">
           </div>
         </div>
-        <div class="row2 pay-only" id="momoFields">
+        <div class="row2">
           <div class="field">
             <label for="payName">Full name</label>
             <input id="payName" maxlength="80" autocomplete="name" placeholder="Name on your mobile money">
@@ -203,7 +196,7 @@
             <input id="payPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0977 123 456">
           </div>
         </div>
-        <button type="submit" class="btn primary full" id="addBtn"><i class="ti ti-plus"></i> Add to savings</button>
+        <button type="submit" class="btn primary full" id="addBtn"><i class="ti ti-device-mobile"></i> Pay with mobile money</button>
       </form>
     </div>
 
@@ -252,7 +245,7 @@
     </div>
   </section>
 
-  <p class="muted center" style="padding:24px 0">Your savings are stored in this browser.</p>
+  <p class="muted center" style="padding:28px 0">Your savings are stored in this browser.</p>
 </main>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -361,7 +354,6 @@ function addSaving(goalId, amount, note) {
 }
 
 /* ================= MOBILE MONEY ================= */
-let payMode = "momo";
 let paying = false;
 
 // Lipila status text can vary, so map anything that looks like success or failure
@@ -510,12 +502,6 @@ function renderOverview() {
   $("noGoalsMsg").hidden = hasGoals;
   $("addForm").querySelectorAll("input,select,button").forEach(el => el.disabled = !hasGoals || paying);
 
-  document.querySelectorAll("#payMode button").forEach(b => b.classList.toggle("on", b.dataset.mode === payMode));
-  $("momoFields").hidden = payMode !== "momo";
-  $("addBtn").innerHTML = payMode === "momo"
-    ? `<i class="ti ti-device-mobile"></i> Pay with mobile money`
-    : `<i class="ti ti-plus"></i> Record saving`;
-
   const prev = $("goalSelect").value;
   $("goalSelect").innerHTML = data.goals.map(g => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("");
   if (data.goals.some(g => g.id === prev)) $("goalSelect").value = prev;
@@ -529,13 +515,6 @@ function renderOverview() {
     : `<div class="empty">No activity yet. Add your first savings above.</div>`;
 }
 
-$("payMode").addEventListener("click", e => {
-  const b = e.target.closest("[data-mode]");
-  if (!b) return;
-  payMode = b.dataset.mode;
-  renderOverview();
-});
-
 $("addForm").addEventListener("submit", async e => {
   e.preventDefault();
   if (paying) return;
@@ -544,14 +523,6 @@ $("addForm").addEventListener("submit", async e => {
   const note = $("noteInput").value.trim().slice(0, 80);
   if (!goalId) return toast("Create a goal first", "error");
   if (!(amount > 0)) return toast("Enter an amount greater than 0", "error");
-
-  if (payMode === "manual") {
-    if (addSaving(goalId, amount, note)) {
-      $("amountInput").value = "";
-      $("noteInput").value = "";
-    }
-    return;
-  }
 
   const name = $("payName").value.trim();
   const phone = $("payPhone").value.trim();
