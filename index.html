@@ -85,7 +85,6 @@
   @media(min-width:540px){.row2{grid-template-columns:1fr 1fr}}
   .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
   .toolbar select{flex:1;min-width:140px;width:auto}
-  .pay-only[hidden]{display:none!important}
   .pay-status{font-size:.9rem;color:var(--text);background:var(--surface2);border-radius:var(--r-sm);
     padding:12px 14px;margin-bottom:14px;font-weight:500}
 
@@ -126,6 +125,21 @@
   .pill.confirmed{background:var(--surface3);color:var(--text2)}
   .pill.completed{background:var(--ok-bg);color:var(--ok)}
 
+  /* Help */
+  .help-step{display:flex;gap:12px;padding:14px 0;border-bottom:.5px solid var(--separator)}
+  .help-step:last-child{border-bottom:0;padding-bottom:0}
+  .help-step:first-child{padding-top:0}
+  .help-num{width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-fg);
+    display:grid;place-items:center;font-size:.8rem;font-weight:700;flex-shrink:0}
+  .help-step h3{font-size:.98rem;font-weight:600;margin-bottom:2px}
+  .help-step p{font-size:.88rem;color:var(--text2)}
+  .faq summary{list-style:none;cursor:pointer;font-weight:600;font-size:.95rem;padding:12px 0;
+    border-bottom:.5px solid var(--separator);display:flex;justify-content:space-between;align-items:center}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--text3);font-size:1.2rem;font-weight:400}
+  .faq details[open] summary::after{content:"−"}
+  .faq details p{font-size:.88rem;color:var(--text2);padding:10px 0 12px}
+
   .empty{text-align:center;color:var(--text3);padding:28px 10px;font-size:.92rem}
   .toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%) translateY(12px);
     opacity:0;pointer-events:none;background:var(--text);color:var(--surface);
@@ -145,6 +159,7 @@
       <button role="tab" class="on" data-view="overview">Overview</button>
       <button role="tab" data-view="goals">Goals</button>
       <button role="tab" data-view="history">History</button>
+      <button role="tab" data-view="help">Help</button>
     </nav>
   </div>
 </header>
@@ -241,6 +256,70 @@
       <div id="histList"></div>
       <div style="display:flex;justify-content:flex-end;margin-top:12px">
         <button class="btn sm" id="exportBtn"><i class="ti ti-file-export"></i> Export CSV</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HELP -->
+  <section id="view-help" hidden>
+    <div class="card">
+      <h2>How to use SaveFlow</h2>
+      <div class="help-step">
+        <div class="help-num">1</div>
+        <div>
+          <h3>Create a goal</h3>
+          <p>Open the Goals tab, give your goal a name such as "School fees", and set a target amount. You can also add a target date if you have one.</p>
+        </div>
+      </div>
+      <div class="help-step">
+        <div class="help-num">2</div>
+        <div>
+          <h3>Add savings with mobile money</h3>
+          <p>On the Overview tab, pick a goal, enter the amount, and add your full name and mobile money number. Tap "Pay with mobile money", then approve the prompt on your phone.</p>
+        </div>
+      </div>
+      <div class="help-step">
+        <div class="help-num">3</div>
+        <div>
+          <h3>Wait for confirmation</h3>
+          <p>The app checks the payment for a few minutes. Once it is confirmed, the amount is added to your goal. If you close the app before it is confirmed, it will check again the next time you open it.</p>
+        </div>
+      </div>
+      <div class="help-step">
+        <div class="help-num">4</div>
+        <div>
+          <h3>Track your progress</h3>
+          <p>The Overview shows your total saved, the Lipila fee, and what you keep after the fee. Each goal shows its progress bar and how much is left to save.</p>
+        </div>
+      </div>
+      <div class="help-step">
+        <div class="help-num">5</div>
+        <div>
+          <h3>Review and export</h3>
+          <p>The History tab lists every saving. You can filter by goal, delete an entry, or export everything to a CSV file.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Good to know</h2>
+      <div class="faq">
+        <details>
+          <summary>Are my savings saved on other devices?</summary>
+          <p>No. Savings are stored in the browser on this device only. Use the same device and browser to see your savings.</p>
+        </details>
+        <details>
+          <summary>What is the 4% fee?</summary>
+          <p>Lipila charges a fee on mobile money payments. The Overview shows this fee as an estimate and the amount left after it.</p>
+        </details>
+        <details>
+          <summary>What is the Save button on a goal?</summary>
+          <p>It records an amount against that goal directly, without a mobile money payment. Use it only for money you have already set aside.</p>
+        </details>
+        <details>
+          <summary>My payment did not go through. What now?</summary>
+          <p>Check that the number is correct and that you approved the prompt on your phone. If the payment still does not appear, contact the person who runs SaveFlow.</p>
+        </details>
       </div>
     </div>
   </section>
@@ -458,7 +537,7 @@ function setView(name) {
     b.classList.toggle("on", on);
     b.setAttribute("aria-selected", on);
   });
-  ["overview", "goals", "history"].forEach(v => { $("view-" + v).hidden = v !== name; });
+  ["overview", "goals", "history", "help"].forEach(v => { $("view-" + v).hidden = v !== name; });
   renderAll();
 }
 $("navTabs").addEventListener("click", e => {
